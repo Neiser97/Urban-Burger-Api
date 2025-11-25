@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Burger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: 'Lato', sans-serif;
+            margin: 0;
+            background-color: #000000;
+            color: #F5F5F5;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        /* Colores */
+        .bg-section { background-color: #222222; }
+        .text-primary { color: #FFC107; }
+        .text-light { color: #F5F5F5; }
+        .text-dark { color: #000000; }
+
+        /* Encabezado y Navegación */
+        header {
+            background-color: #FFC107;
+            color: #000000;
+            padding-top: 20px;
+            min-height: 80px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3em;
+            text-transform: uppercase;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        nav ul {
+            padding: 0;
+            list-style: none;
+            text-align: center;
+            margin: 10px 0 0 0;
+        }
+
+        nav li {
+            display: inline-block;
+            margin: 0 20px;
+        }
+
+        nav a {
+            color: #000000;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 1.1em;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #555555;
+        }
+
+        /* Secciones */
+        section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        section h2 {
+            font-size: 2.8em;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            font-family: 'Oswald', sans-serif;
+            color: #FFC107;
+        }
+
+        /* Contenido */
+        .content-block {
+            padding: 30px;
+            background: #333333;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        /* imagen de quienes somos */
+        #quienessomos img {
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto 30px auto;
+            border-radius: 12px;
+
+        }
+
+        /* Imagen de historia */
+        #historia img {
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto 30px auto;
+            border-radius: 12px;
+        }
+
+
+        /* Menú y tarjetas */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .menu-item {
+            background: #333333;
+            border: 2px solid #FFC107;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .menu-item h3 {
+            margin-top: 0;
+            color: #FFC107;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .menu-item p {
+            font-size: 1em;
+            color: #CCCCCC;
+        }
+
+        /* Formularios */
+        form {
+            max-width: 600px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: left;
+        }
+
+        form input, form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #555;
+            border-radius: 8px;
+            background-color: #444;
+            color: #F5F5F5;
+        }
+
+        form input::placeholder, form textarea::placeholder {
+            color: #999;
+        }
+
+        form button {
+            background-color: #FFC107;
+            color: #000000;
+            border: none;
+            padding: 18px;
+            font-size: 1.2em;
+            cursor: pointer;
+            border-radius: 8px;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        form button:hover {
+            background-color: #FFD54F;
+        }
+
+        /* Horarios y ubicación */
+        .info-grid {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .info-card {
+            background: #333333;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            width: 45%;
+            min-width: 300px;
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            color: #FFC107;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-card li {
+            margin: 15px 0;
+            font-size: 1.1em;
+        }
+
+        .info-card iframe {
+            width: 100%;
+            height: 350px;
+            border: 0;
+            border-radius: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111111;
+            color: #999999;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>Urban Burger</h1>
+        <nav>
+            <ul>
+                <li><a href="#quienes-somos">Quiénes Somos</a></li>
+                <li><a href="#historia">Historia</a></li>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#reservacion">Reservación</a></li>
+                <li><a href="#ubicacion">Ubicación y Horario</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section id="quienes-somos" class="bg-section">
+    <div class="container">
+        <img src="IMAGENES/quienes somos.jpg" alt="Quienes somos">
+        <h2>Quiénes Somos</h2>
+        <div class="content-block">
+            <p>En Urban Burger no solo servimos hamburguesas, creamos experiencias. Nacimos con la misión de redefinir el concepto de comida rápida, ofreciendo ingredientes frescos, de alta calidad y combinaciones de sabores únicos. Cada hamburguesa es una obra de arte, preparada con pasión y el toque especial de la casa.</p>
+        </div>
+    </div>
+</section>
+
+<section id="historia" class="bg-section">
+    <div class="container">
+        <img src="IMAGENES/historia.jpg" alt="Historia Urban Burger">
+        <h2>Nuestra Historia</h2>
+        <div class="content-block">
+            <p>Urban Burger comenzó como un pequeño puesto en la esquina, con la simple idea de hacer la mejor hamburguesa de la ciudad. Con el tiempo, nuestra dedicación a la calidad y el sabor nos permitió crecer, pero nuestra esencia sigue siendo la misma: ofrecer un producto honesto, delicioso y con un servicio excepcional. Hoy, somos un punto de encuentro para amantes de las hamburguesas que buscan algo más que lo convencional.</p>
+        </div>
+    </div>
+</section>
+
+<section id="menu" class="bg-section">
+    <div class="container">
+        <h2>Nuestro Menú</h2>
+        
+        <h3 class="text-primary">Hamburguesas</h3>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="IMAGENES/imagen1.jpg" alt="Hamburguesa Clásica">
+                <h3>Hamburguesa Clásica</h3>
+                <p>La opción perfecta para los puristas. Carne jugosa, lechuga fresca, tomate, cebolla y nuestra salsa especial. ¡Simple y deliciosa!</p>
+            </div>
+            <div class="menu-item">
+                <img src="IMAGENES/imagen2.jpg" alt="Hamburguesa de Tocino">
+                <h3>Hamburguesa Tocino y Queso</h3>
+                <p>Carne, queso cheddar derretido, crujiente tocino ahumado y salsa BBQ. Una explosión de sabor en cada mordisco.</p>
+            </div>
+            <div class="menu-item">
+                <img src="IMAGENES/imagen3.jpg" alt="Hamburguesa Picante">
+                <h3>Hamburguesa Picante</h3>
+                <p>Para los valientes. Carne con jalapeños, queso pepper jack, cebolla caramelizada y un toque de mayonesa picante.</p>
+            </div>
+            <div class="menu-item">
+                <img src="IMAGENES/imagen4.png" alt="Hamburguesa de Pollo">
+                <h3>Hamburguesa Pollo</h3>
+                <p>Pechuga de pollo empanizada y crujiente, lechuga, tomate y mayonesa de ajo. ¡Ligera, pero llena de sabor!</p>
+            </div>
+            <div class="menu-item">
+                <img src="IMAGENES/imagen5.png" alt="Hamburguesa Doble">
+                <h3>Hamburguesa Doble Carne</h3>
+                <p>El doble de carne, el doble de queso, el doble de sabor. La hamburguesa definitiva para los más hambrientos.</p>
+            </div>
+        </div>
+
+        <h3 class="text-primary" style="margin-top: 50px;">Bebidas</h3>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="IMAGENES/bebida1.png" alt="Refresco de Cola">
+                <h3>Coca Cola</h3>
+                <p>Refrescante y clásica, perfecta para acompañar cualquier hamburguesa.</p>
+            </div>
+            <div class="menu-item">
+                <img src="IMAGENES/bebida2.png" alt="Limonada">
+                <h3>Limonada Natural</h3>
+                <p>Hecha en casa con limones frescos. ¡El toque ácido y dulce que necesitas!</p>
+            </div>
+            <div class="menu-item">
+                <img src="IMAGENES/bebida3.jpg" alt="Agua Mineral">
+                <h3>Agua Mineral</h3>
+                <p>La opción más pura para hidratarte y disfrutar del sabor de tu hamburguesa.</p>
+            </div>
+        </div>
+
+        <h3 class="text-primary" style="margin-top: 50px;">Combos (incluyen papas y gaseosa)</h3>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="IMAGENES/combo1.jpg" alt="Combo Clásico">
+                <h3>Combo Clásico</h3>
+                <p>Hamburguesa Clásica + Papas fritas + Bebida a elección.</p>
+            </div>
+            <div class="menu-item">
+                <img src="IMAGENES/combo2.jpeg" alt="Combo Bacon">
+                <h3>Combo Tocineta y Queso</h3>
+                <p>Hamburguesa Tocino y Queso + Papas fritas con queso + Bebida a elección.</p>
+            </div>
+            <div class="menu-item">
+                <img src="IMAGENES/combo3.jpg" alt="Combo Doble">
+                <h3>Combo Doble Carne</h3>
+                <p>Hamburguesa Doble Carne + Papas fritas XL + Bebida a elección.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="reservacion" class="bg-section">
+    <div class="container">
+        <h2>Reservación</h2>
+        <p>Reserva tu mesa con anticipación y evita esperas. Llena el formulario a continuación y te confirmaremos en breve.</p>
+        <form action="guardar_reserva.php" method="POST">
+    <input type="text" name="Nombre" placeholder="Nombre" required>
+    <input type="email" name="Email" placeholder="Correo Electrónico" required>
+    <input type="tel" name="Teléfono" placeholder="Teléfono" required>
+    <input type="date" name="Fecha_Reserva" required>
+    <input type="time" name="Hora" required>
+    <input type="number" name="Personas" placeholder="Personas" required>
+    <textarea name="Notas" rows="5" placeholder="Notas..."></textarea>
+    <button type="submit">Reservar</button>
+</form>
+    </div>
+</section>
+
+<section id="ubicacion" class="bg-section">
+    <div class="container">
+        <h2>Ubicación y Horario</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Horario de Atención</h3>
+                <ul>
+                    <li><span class="text-primary">Lunes a Jueves:</span> 12:00 PM - 10:00 PM</li>
+                    <li><span class="text-primary">Viernes y Sábado:</span> 12:00 PM - 12:00 AM</li>
+                    <li><span class="text-primary">Domingo:</span> 1:00 PM - 9:00 PM</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>Nuestra Ubicación</h3>
+                <p>Avenida Guaimaral, Calle 150-25, Cúcuta - Colombia.</p>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3951.932897372798!2d-72.4913665!3d7.902079499999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e664513e4392e33%3A0x1e579a5e81596f7!2sAv.%20Guaimaral%2C%20C%C3%BAcuta%2C%20Norte%20de%20Santander%2C%20Colombia!5e0!3m2!1sen!2sus!4v1758667032226!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Urban Burger. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>
